@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f4ee">
+  <title>Marksheet — Answer sheet scanner</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#/" aria-label="Marksheet home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span><strong>Marksheet</strong><small>Scan. Score. Sorted.</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#/" data-route="home"><span class="nav-icon">⌂</span> Overview</a>
+        <a href="#/scan" data-route="scan"><span class="nav-icon scan-glyph">⌗</span> Scan sheets</a>
+      </nav>
+
+      <div class="subject-nav-head">
+        <span>Subjects</span>
+        <button class="icon-button" type="button" data-action="new-subject" title="Add subject">+</button>
+      </div>
+      <nav id="subject-nav" class="subject-nav" aria-label="Subjects"></nav>
+
+      <div class="sidebar-foot">
+        <div class="local-badge"><span></span> Stored on this computer</div>
+        <small>Private by default. No cloud account needed.</small>
+      </div>
+    </aside>
+
+    <main id="app" tabindex="-1">
+      <div class="loading-page"><span class="spinner"></span>Opening your gradebook…</div>
+    </main>
+  </div>
+
+  <dialog id="subject-dialog" class="dialog">
+    <form method="dialog" id="subject-form">
+      <div class="dialog-head"><div><p class="eyebrow">New workspace</p><h2>Add a subject</h2></div><button value="cancel" class="close-button" aria-label="Close">×</button></div>
+      <div class="form-grid two">
+        <label>Subject code<input name="code" required maxlength="40" placeholder="e.g. MATH 101"></label>
+        <label>Subject name<input name="name" required maxlength="160" placeholder="e.g. College Algebra"></label>
+        <label>School year<input name="schoolYear" maxlength="30" placeholder="2026–2027"></label>
+        <label>Semester<input name="semester" maxlength="40" placeholder="First semester"></label>
+      </div>
+      <div class="dialog-actions"><button value="cancel" class="button ghost">Cancel</button><button type="submit" value="default" class="button primary">Create subject</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="students-dialog" class="dialog wide">
+    <form method="dialog" id="students-form">
+      <div class="dialog-head"><div><p class="eyebrow">Class roster</p><h2>Add or update students</h2></div><button value="cancel" class="close-button" aria-label="Close">×</button></div>
+      <div class="import-note"><strong>Paste one student per line</strong><span>Use: student number, student name, section. Existing student numbers will be updated.</span></div>
+      <label class="textarea-label">Roster rows
+        <textarea name="rows" required rows="10" placeholder="2026001234, Ana Dela Cruz, BSIT-1A&#10;2026005678, Miguel Santos, BSIT-1A"></textarea>
+      </label>
+      <p class="field-help">Comma-separated values are easiest. Tabs and semicolons work too. The Student ID is created automatically from the last 6 digits.</p>
+      <div class="dialog-actions"><button value="cancel" class="button ghost">Cancel</button><button type="submit" value="default" class="button primary">Save students</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="test-dialog" class="dialog extra-wide">
+    <form method="dialog" id="test-form">
+      <div class="dialog-head"><div><p class="eyebrow">Answer sheet builder</p><h2>Create a test</h2></div><button value="cancel" class="close-button" aria-label="Close">×</button></div>
+      <div class="form-grid test-basics">
+        <label class="grow">Answer sheet name<input name="name" required maxlength="160" placeholder="e.g. Midterm Examination"></label>
+        <label>Items<input name="itemCount" type="number" min="1" max="100" value="20" required></label>
+        <label>Choices<select name="choiceCount"><option value="2">A–B</option><option value="3">A–C</option><option value="4" selected>A–D</option><option value="5">A–E</option></select></label>
+      </div>
+      <div class="key-head"><div><strong>Answer key</strong><span>Choose the correct answer for every item.</span></div><span id="key-progress">0 of 20</span></div>
+      <div id="answer-key" class="answer-key"></div>
+      <div class="dialog-actions"><button value="cancel" class="button ghost">Cancel</button><button type="submit" value="default" class="button primary">Create test</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Print answer sheets — Marksheet</title>
+  <link rel="stylesheet" href="/print.css">
+</head>
+<body>
+  <header class="print-toolbar">
+    <div><strong>Answer sheets</strong><span id="print-summary">Preparing pages…</span></div>
+    <div><a href="javascript:window.close()">Close</a><button type="button" id="print-button" disabled>Print / Save as PDF</button></div>
+  </header>
+  <main id="pages"><div class="print-loading">Building answer sheets…</div></main>
+  <script type="module" src="/print.js"></script>
+</body>
+</html>
+
