@@ -1,0 +1,15 @@
+{
+  "name": "marksheet-web-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first printable answer sheet creator and web scanner",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}
+
